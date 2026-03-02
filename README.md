@@ -10,11 +10,12 @@ selection analysis.
 
 ### Data
 
-**Please make sure you cite all data correct, if used for
-publication** - `data/env/elevation.tif`: ditigal elevation model of the
-study area. - `data/env/esa_worldmap.tif`: ESA worldmap for the study
-area. - `data/gps/gps.csv`: Raw location data. -
-`data/gps/gps_annotated.rds`: Annotate steps for SSF.
+**Please make sure you cite all data correct, if used for publication**
+
+- `data/env/elevation.tif`: ditigal elevation model of the study area.
+- `data/env/esa_worldmap.tif`: ESA worldmap for the study area.
+- `data/gps/gps.csv`: Raw location data.
+- `data/gps/gps_annotated.rds`: Annotate steps for SSF.
 
 ### Scripts
 
