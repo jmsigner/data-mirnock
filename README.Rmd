@@ -3,16 +3,27 @@ title: "Red Deer Movement Dataset"
 output: github_document
 ---
   
-# Red Deer GPS Movement Dataset
-  
 This repository contains an example GPS telemetry dataset of red deer (*Cervus elaphus*) of 20 individuals for animal movement analysis, including data preparation and annotation, home range estimation, step selection analysis.
 
-## Repository Contents
+## Contents
 
-- `data/red_deer_gps.csv` — GPS location data  
-- `data/red_deer_metadata.csv` — Individual-level metadata  
-- `scripts/` — Example analysis scripts  
+### Data
+**Please make sure you cite all data correct, if used for publication**
+- `data/env/elevation.tif`: ditigal elevation model of the study area. 
+- `data/env/esa_worldmap.tif`: ESA worldmap for the study area. 
+- `data/gps/gps.csv`: Raw location data. 
+- `data/gps/gps_annotated.rds`: Annotate steps for SSF. 
+
+### Scripts
+- `src/ssf/1_prepare_steps.R`: Prepare data for fitting an SSF. 
+- `src/ssf/2_fit_ssf.R`: Fitting an SSF to multiple animals
+
+
+### Other
 - `README.Rmd` — This document  
 
-# Content
-  
+# Citation
+
+- Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S. , Lesiv, M. , Herold, M., Tsendbazar, N.-E., Xu, P., Ramoino, F., & Arino, O. (2022). ESA WorldCover 10 m 2021 v200. 10.5281/zenodo.7254221.
+- Digital elevation model: https://doi.org/10.5270/ESA-c5d3d65
+
