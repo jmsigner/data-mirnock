@@ -42,14 +42,17 @@ m.ind <- dat.summer |> nest(data = -c(id, sex)) |>
   ))
 
 # 2. glmmTMB (approx 2 min)
+dat.summer$dist_built_up_end1 <- scale(dat.summer$dist_built_up_end)
 m.mixed.glmmTMB <- glmmTMB(
-  case_ ~ -1 + dist_built_up_end + dist_built_up_end:night + dist_built_up_end:female + 
-    dist_built_up_end:female:night + (1 | step_id_) +
-    (0 + dist_built_up_end + dist_built_up_end:night + dist_built_up_end:female | id),
+  case_ ~ -1 + dist_built_up_end1 + dist_built_up_end1:night +  
+    (1 | step_id_) +
+    (0 + dist_built_up_end1 | id),
   family = poisson(),
   data = dat.summer,
-  map = list(theta = factor(c(NA, 1:6))),
-  start = list(theta = c(log(1e3), rep(0, 6))))
+  map = list(theta = factor(c(NA, 1))),
+  start = list(theta = c(log(1e3), rep(0, 1))))
+
+summary(m.mixed.glmmTMB)
 
 # 3. mgcv (terminated after 20 min)
 
